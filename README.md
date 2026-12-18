@@ -9,19 +9,22 @@ second.
 
 ## Status
 
-Early build. See CHANGELOG.md for what has shipped and docs/ for the plan.
+Early build. See `docs/CHANGELOG.md` for what has shipped and `docs/ARCHITECTURE.md`
+for the plan.
 
 ## Documentation
 
-- RULEBOOK.md: the rules every change follows. Read this first.
-- ARCHITECTURE.md: folders, layers, data flow, and product decisions.
-- USER_GUIDE.md: how owners and staff use the system.
-- CHANGELOG.md: what changed and when.
+All documentation lives in `docs/`.
+
+- `docs/RULEBOOK.md`: the rules every change follows. Read this first.
+- `docs/ARCHITECTURE.md`: folders, layers, data flow and product decisions.
+- `docs/USER_GUIDE.md`: how owners and staff use the system.
+- `docs/CHANGELOG.md`: what changed and when.
 
 ## Requirements
 
-- Node.js: the version in .nvmrc.
-- pnpm: the version pinned in package.json (packageManager).
+- Node.js: the version in `.nvmrc`.
+- pnpm: the version pinned in `package.json` (`packageManager`).
 
 ## Getting started
 
@@ -35,7 +38,7 @@ Open http://localhost:3000.
 
 ## Environment variables
 
-The app checks these once at startup (lib/env.ts) and stops with a message
+The app checks these once at startup (`lib/env.ts`) and stops with a message
 naming anything missing.
 
 | Variable                  | Used for                    | Public |
@@ -47,7 +50,7 @@ naming anything missing.
 | PAYSTACK_SECRET_KEY       | Payments (server only)      | No     |
 | PAYSTACK_WEBHOOK_SECRET   | Verifying payment callbacks | No     |
 
-Never commit .env files. Only NEXT*PUBLIC* variables reach the browser.
+Never commit `.env` files. Only `NEXT_PUBLIC_` variables reach the browser.
 
 ## Scripts
 
@@ -63,6 +66,6 @@ Never commit .env files. Only NEXT*PUBLIC* variables reach the browser.
 
 ## Contributing
 
-Follow RULEBOOK.md. Each change is one commit in Conventional Commits style,
-for example `feat: add category filter to catalogue`. Open a pull request, and
-the checklist in the template must be complete before merging.
+Follow `docs/RULEBOOK.md`. Each change is one commit in Conventional Commits
+style, for example `feat: add category filter to catalogue`. Open a pull
+request, and the checklist in the template must be complete before merging.
