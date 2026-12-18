@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Project
 
-## Getting Started
+A mobile-first order and delivery platform for small businesses. One codebase,
+configured per company, so each business gets its own catalogue, zones,
+staff and branding without a separate build.
 
-First, run the development server:
+The first tenant is The Yarn Muse, a wool business. A food business is the
+second.
+
+## Status
+
+Early build. See CHANGELOG.md for what has shipped and docs/ for the plan.
+
+## Documentation
+
+- RULEBOOK.md: the rules every change follows. Read this first.
+- ARCHITECTURE.md: folders, layers, data flow, and product decisions.
+- USER_GUIDE.md: how owners and staff use the system.
+- CHANGELOG.md: what changed and when.
+
+## Requirements
+
+- Node.js: the version in .nvmrc.
+- pnpm: the version pinned in package.json (packageManager).
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local   # fill in the values, see below
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app checks these once at startup (lib/env.ts) and stops with a message
+naming anything missing.
 
-## Learn More
+| Variable                  | Used for                    | Public |
+| ------------------------- | --------------------------- | ------ |
+| NEXT_PUBLIC_APP_URL       | Base address of the app     | Yes    |
+| SUPABASE_URL              | Database and auth           | Yes    |
+| SUPABASE_ANON_KEY         | Client-side database access | Yes    |
+| SUPABASE_SERVICE_ROLE_KEY | Server-only admin tasks     | No     |
+| PAYSTACK_SECRET_KEY       | Payments (server only)      | No     |
+| PAYSTACK_WEBHOOK_SECRET   | Verifying payment callbacks | No     |
 
-To learn more about Next.js, take a look at the following resources:
+Never commit .env files. Only NEXT*PUBLIC* variables reach the browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command        | What it does                                        |
+| -------------- | --------------------------------------------------- |
+| pnpm dev       | Starts the app locally                              |
+| pnpm build     | Builds for production                               |
+| pnpm start     | Runs the production build                           |
+| pnpm lint      | Runs ESLint                                         |
+| pnpm format    | Checks formatting with Prettier                     |
+| pnpm typecheck | Runs the TypeScript compiler without emitting files |
+| pnpm test      | Runs unit tests with Vitest                         |
 
-## Deploy on Vercel
+## Contributing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Follow RULEBOOK.md. Each change is one commit in Conventional Commits style,
+for example `feat: add category filter to catalogue`. Open a pull request, and
+the checklist in the template must be complete before merging.
