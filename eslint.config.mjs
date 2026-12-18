@@ -1,18 +1,91 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+// @ts-check
+/**
+ * ESLint flat config. Enforces the rulebook: no unhandled promises, no console,
+ * no environment reads outside lib/env.ts, and no provider imports outside lib/adapters.
+ */
+import tseslint from "typescript-eslint";
+import prettier from "eslint-config-prettier";
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
-]);
+export default tseslint.config(
+  { ignores: [".next/**", "out/**", "coverage/**", "node_modules/**"] },
 
-export default eslintConfig;
+  // Start from the strict, type-aware TypeScript rules.
+  ...tseslint.configs.strictTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+
+  {
+    rules: {
+      // Rulebook 10: no unhandled promises, no empty catch blocks.
+      "@typescript-eslint/no-floating-promises": "error",
+      "@typescript-eslint/no-misused-promises": "error",
+      "no-empty": ["error", { allowEmptyCatch: false }],
+
+      // Rulebook 10: use the logger, never the console.
+      "no-console": "error",
+
+      // Rulebook 2: no `any`.
+      "@typescript-eslint/no-explicit-any": "error",
+
+      // Rulebook 4: only lib/env.ts reads process.env.
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "process",
+          property: "env",
+          message: "Read configuration from lib/env.ts, not process.env.",
+        },
+      ],
+    },
+  },
+
+  {
+    // lib/env.ts is the one place allowed to read process.env, and lib/logger.ts the one place for console.
+    files: ["lib/env.ts"],
+    rules: { "no-restricted-properties": "off" },
+  },
+  {
+    files: ["lib/logger.ts"],
+    rules: { "no-console": "off" },
+  },
+
+  {
+    // Rulebook 4: components never call a provider directly.
+    // Provider SDKs are imported only inside lib/adapters/.
+    files: [
+      "components/**",
+      "app/**",
+      "hooks/**",
+      "stores/**",
+      "features/**/components/**",
+      "features/**/hooks/**",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@supabase/*"],
+              message:
+                "Use a service, which calls an adapter in lib/adapters/.",
+            },
+            {
+              group: ["paystack*", "**/paystack*"],
+              message: "Payments go through lib/adapters/ and services/.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // Prettier last, so formatting rules never fight the lint rules.
+  prettier,
+);

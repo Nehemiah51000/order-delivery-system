@@ -4,7 +4,7 @@
  * go in here. Callers pass only the fields that are safe to keep.
  */
 
-type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+type LogLevel = "debug" | "info" | "warn" | "error";
 
 /** Fields that are safe to log. Anything personal or secret must be left out. */
 type LogFields = Record<string, string | number | boolean | null>;
@@ -16,7 +16,12 @@ type LogFields = Record<string, string | number | boolean | null>;
  * @param traceId The trace ID of the user action, so every line for it can be found.
  * @param fields Non-sensitive context. Never pass phone numbers, messages or receipts.
  */
-function write(level: LogLevel, event: string, traceId: string, fields: LogFields = {}): void {
+function write(
+  level: LogLevel,
+  event: string,
+  traceId: string,
+  fields: LogFields = {},
+): void {
   const line = JSON.stringify({
     level,
     event,
@@ -32,8 +37,12 @@ function write(level: LogLevel, event: string, traceId: string, fields: LogField
 
 /** Logger used across the app. Import this instead of calling console directly. */
 export const logger = {
-  debug: (event: string, traceId: string, fields?: LogFields) => write('debug', event, traceId, fields),
-  info: (event: string, traceId: string, fields?: LogFields) => write('info', event, traceId, fields),
-  warn: (event: string, traceId: string, fields?: LogFields) => write('warn', event, traceId, fields),
-  error: (event: string, traceId: string, fields?: LogFields) => write('error', event, traceId, fields),
+  debug: (event: string, traceId: string, fields?: LogFields) =>
+    write("debug", event, traceId, fields),
+  info: (event: string, traceId: string, fields?: LogFields) =>
+    write("info", event, traceId, fields),
+  warn: (event: string, traceId: string, fields?: LogFields) =>
+    write("warn", event, traceId, fields),
+  error: (event: string, traceId: string, fields?: LogFields) =>
+    write("error", event, traceId, fields),
 };
