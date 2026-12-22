@@ -1,3 +1,11 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+  # The plugins below declare support only up to ESLint 9, but they run on ESLint 10.
+# Allowed one by one so any other peer problem still shows.
+# Remove this block once these plugins publish ESLint 10 support.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-import>eslint: '10'
+    eslint-plugin-jsx-a11y>eslint: '10'
+    eslint-plugin-react>eslint: '10'
